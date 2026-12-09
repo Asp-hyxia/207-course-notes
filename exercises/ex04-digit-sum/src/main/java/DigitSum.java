@@ -21,7 +21,13 @@ public class DigitSum {
      * @return the sum of its decimal digits
      */
     public static int digitSum(int n) {
-        // TODO: complete
-        return 0;
+        // Use long so that Integer.MIN_VALUE can be negated without overflow.
+        long value = Math.abs((long) n);
+        int total = 0;
+        while (value > 0) {
+            total += value % 10;
+            value /= 10;
+        }
+        return total;
     }
 }
